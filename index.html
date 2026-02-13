@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe6e6; /* Light pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        /* SCREEN 1: The Question */
+        #question-screen {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-container {
+            position: relative;
+            width: 300px;
+            height: 100px;
+            margin: 0 auto;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #28a745; /* Green */
+            color: white;
+            position: absolute;
+            left: 20px;
+        }
+
+        #no-btn {
+            background-color: #dc3545; /* Red */
+            color: white;
+            position: absolute;
+            right: 20px;
+            transition: all 0.1s ease; /* Smooth movement */
+        }
+
+        /* SCREEN 2: The Celebration */
+        #celebration-screen {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        #slideshow-container {
+            width: 80%; /* Adjust size of slider */
+            max-width: 600px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        #slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Ensures image fills box without stretching */
+            animation: fadeEffect 1s; /* Fade effect when image changes */
+        }
+
+        @keyframes fadeEffect {
+            from {opacity: 0.4;}
+            to {opacity: 1;}
+        }
+
+        .message {
+            margin-top: 20px;
+            color: #d63384;
+            font-size: 2rem;
+        }
+        .main-image {
+            width: 250px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff4d4d;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="question-screen">
+        <h1>Do you want to proceed?</h1>
+        <div class="btn-container">
+            <button id="yes-btn" onclick="startCelebration()">Yes</button>
+            <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="celebration-screen">
+        <h1>Yay! I love you! ❤️</h1>
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Happy Cat" class="main-image">
+
+        <div id="slideshow-container">
+            <img id="slider-image" src="https://via.placeholder.com/600x400/ff7f7f/333333?text=Image+1" alt="Slideshow">
+        </div>
+        
+        <audio id="background-music" loop>
+            <source src="Aziz Maraka - Meen Gallek - عزيز مرقة - مين قالك.mp4" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        // Add your image URLs here
+        const images = [
+            "img2.jpeg",
+            "img1.jpeg",
+            "img4.jpeg",
+            "img3.jpeg"
+        ];
+        
+        const sliderImage = document.getElementById("slider-image");
+        const noBtn = document.getElementById("no-btn");
+        const music = document.getElementById("background-music");
+        let currentImageIndex = 0;
+
+        // --- 1. THE "NO" BUTTON LOGIC ---
+        function moveButton() {
+            // Get the window boundaries
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Apply new position
+            // We use 'fixed' position to allow it to go anywhere on screen
+            noBtn.style.position = "fixed";
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        // --- 2. THE "YES" BUTTON LOGIC ---
+        function startCelebration() {
+            // Hide question, show celebration
+            document.getElementById("question-screen").style.display = "none";
+            document.getElementById("celebration-screen").style.display = "flex";
+
+            // Play Music
+            // Note: Browsers allow audio play only after a user interaction (like a click)
+            music.play().catch(error => {
+                console.log("Audio play failed (browser might blocked it):", error);
+            });
+
+            // Start Slider
+            setInterval(changeImage, 3000); // Change image every 3 seconds
+        }
+
+        // --- 3. SLIDER LOGIC ---
+        function changeImage() {
+            currentImageIndex++;
+            if (currentImageIndex >= images.length) {
+                currentImageIndex = 0; // Loop back to start
+            }
+            sliderImage.src = images[currentImageIndex];
+        }
+    </script>
+</body>
+</html>
